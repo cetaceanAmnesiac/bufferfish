@@ -1,8 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik+Lines&display=swap');
 
-/*
- * self-hosted families use a "Web" suffix to never match a local font
- */
+/* self-hosted families use a "Web" suffix to never match a local font */
 
 @font-face {
   font-family: 'Fira Code Web';
