@@ -1,0 +1,40 @@
+---
+import Link from '../components/Link.astro';
+import Prose from '../components/Prose.astro';
+import Base from './Base.astro';
+
+export type Props = {
+  title: string;
+  description?: string;
+};
+
+const { title, description } = Astro.props;
+---
+
+<Base
+  {title}
+  {description}
+>
+  <main class="doc">
+    <p class="muted back-link">
+      <Link href="/">← buffer.fish</Link>
+    </p>
+    <Prose>
+      <h1>{title}</h1>
+      <slot />
+    </Prose>
+  </main>
+</Base>
+
+<style>
+  .doc {
+    width: min(var(--content-width), 100% - 3rem);
+    margin-inline: auto;
+    padding-block: 3rem 5rem;
+    border: 0;
+  }
+
+  .back-link {
+    margin-bottom: 2rem;
+  }
+</style>

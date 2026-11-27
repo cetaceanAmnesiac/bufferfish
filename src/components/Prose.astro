@@ -1,0 +1,11 @@
+---
+import '../styles/prose.css';
+
+export type Props = { class?: string };
+
+const { class: className } = Astro.props;
+---
+
+<article class:list={['prose', className]}>
+  <slot />
+</article>

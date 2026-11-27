@@ -9,7 +9,18 @@
   "trailingComma": "all",
   "useTabs": false,
 
+  "plugins": [
+    "prettier-plugin-astro",
+  ],
+
   "overrides": [
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro",
+        "astroAllowShorthand": true,
+      },
+    },
     {
       "files": [
         ".prettierrc.json5",

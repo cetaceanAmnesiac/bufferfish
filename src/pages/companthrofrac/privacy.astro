@@ -1,18 +1,19 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { marked } from 'marked';
-import fs from 'node:fs';
-import path from 'node:path';
+import { getEntry, render } from 'astro:content';
+import Doc from '../../layouts/Doc.astro';
 
-const title = "COMPANTHROFRAC Privacy Policy"
-const description = '';
+// this URL (`https://buffer.fish/companthrofrac/privacy`) is registered
+// with the Chrome Web Store listing and must not be changed.
 
-const mdPath = path.join(process.cwd(), 'src/content/privacy.md');
-const raw = fs.readFileSync(mdPath, 'utf-8');
-const content = marked(raw);
+const entry = await getEntry('docs', 'companthrofrac/privacy');
+if (!entry) throw new Error('Missing docs entry: companthrofrac/privacy');
+
+const { Content } = await render(entry);
 ---
 
-<Base {title} {description}>
-  <p class="muted" style="margin-bottom: 2rem;"><a href="/">← buffer.fish</a></p>
-  <article set:html={content} />
-</Base>
+<Doc
+  title={entry.data.title}
+  description={entry.data.description}
+>
+  <Content />
+</Doc>

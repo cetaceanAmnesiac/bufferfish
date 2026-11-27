@@ -21,6 +21,9 @@
 
     "prettier.requireConfig": true,
     "prettier.configPath": "./.prettierrc.json5",
+    // "prettier.ignorePath": ".prettierignore",
+    // "prettier.packageManager": "bun",
+    "prettier.prettierPath": "./node_modules/prettier",
 
     "editor.unicodeHighlight.allowedCharacters": {
       "–": true,
@@ -52,6 +55,7 @@
   "extensions": {
     "recommendations": [
       "astro-build.astro-vscode",
+      "esbenp.prettier-vscode",
     ],
   },
 }

@@ -1,4 +1,7 @@
-# COMPANTHROFRAC Privacy Policy
+---
+title: COMPANTHROFRAC Privacy Policy
+description: How the COMPANTHROFRAC browser extension handles your data.
+---
 
 **Effective Date:** 2026-11-13
 

@@ -1,0 +1,66 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export type Props = Omit<HTMLAttributes<'a'>, 'href'> & {
+  href?: string;
+  isExternal?: boolean;
+  newTab?: boolean;
+  icon?: boolean;
+  disabled?: boolean;
+};
+
+const {
+  class: className,
+  href,
+  isExternal = /^https?:\/\//.test(href ?? ''),
+  newTab = isExternal,
+  icon = isExternal,
+  disabled = !href,
+  ...rest
+} = Astro.props;
+
+const content = (await Astro.slots.render('default')).trim();
+---
+
+<a
+  href={disabled ? undefined : href}
+  class:list={[
+    'link',
+    { 'link--external': isExternal, 'link--disabled': disabled },
+    className,
+  ]}
+  aria-disabled={disabled ? 'true' : undefined}
+  {...(!disabled && newTab && { target: '_blank', rel: 'noopener noreferrer' })}
+  {...rest}
+>
+  <Fragment set:html={content} />
+  {icon && !disabled && (
+    <svg
+      class="ext-icon"
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+    >
+      <path d="M1.5 1.5h4v1h-3v7h7v-3h1v4h-9v-9z" />
+      <path d="M6.5 1.5h4v4h-1v-2.3l-4.6 4.6-.7-.7 4.6-4.6h-2.3v-1z" />
+    </svg>
+  )}
+</a>
+
+<style>
+  .link--disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+    text-decoration: none;
+    opacity: 0.6;
+  }
+
+  .ext-icon {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.15em;
+    vertical-align: middle;
+    opacity: 0.6;
+    fill: currentColor;
+  }
+</style>

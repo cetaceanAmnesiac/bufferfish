@@ -1,4 +1,5 @@
 ---
+import Link from '../components/Link.astro';
 import Base from '../layouts/Base.astro';
 
 const title = 'buffer.fish';
@@ -6,10 +7,19 @@ const description = 'personal website of cetaceanAmnesiac';
 const githubUrl = 'https://github.com/cetaceanAmnesiac';
 const email = 'cetacean.amnesiac@gmail.com';
 const emailHref = `mailto:${email}`;
-const chromeStoreUrl = 'CHROME_STORE_URL';
 const privacyPolicyHref = '/companthrofrac/privacy';
+
+// TODO: pending approval
+const chromeStoreUrl: string | undefined = undefined;
+
+// TODO: uncreated
+const rssHref: string | undefined = undefined;
 ---
-<Base {title} {description}>
+
+<Base
+  {title}
+  {description}
+>
   <header>
     <section class="band-inner">
       <h1 class="fancy-logo fancy--lines">buffer.fish</h1>
@@ -30,42 +40,42 @@ const privacyPolicyHref = '/companthrofrac/privacy';
       <ul>
         <li>
           <p>
-            <code>buffer.fish</code>
-            :: personal site of cetaceanAmnesiac
+            <code>buffer.fish</code> :: personal site of cetaceanAmnesiac
           </p>
-          <!-- <p>
-            <a
-              href="https://buffer.fish"
-              target="_blank"
-              rel="noopener noreferrer"
-            >want another?</a>
-          </p> -->
+          <!-- <p><Link href="https://buffer.fish">want another?</Link></p> -->
         </li>
 
         <li>
           <p>
-            <code>COMPANTHROFRAC</code>{' '}
-            :: a browser extension for readers of{' '}
-            <a href="https://anthrofractal.com">ANTHROFRACTAL</a>
+            <code class="font-onesize">COMPANTHROFRAC</code> :: a browser
+            extension for readers of{' '}
+            <Link
+              class="font-onesize-reverse"
+              href="https://anthrofractal.com"
+              newTab={false}
+              icon={false}
+            >
+              ANTHROFRACTAL
+            </Link>
           </p>
           <p>
-            <a
-              href="https://github.com/cetaceanAmnesiac/companthrofrac"
-              target="_blank"
-              rel="noopener noreferrer"
-            >GitHub</a>
+            <Link href="https://github.com/cetaceanAmnesiac/companthrofrac">
+              GitHub
+            </Link>
             <span style="padding-inline: 0.5rem;"> | </span>
-            <a
+            <Link
               href={chromeStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >Chrome Web Store</a>
+              title={chromeStoreUrl ? undefined : 'coming soon'}
+            >
+              Chrome Web Store
+            </Link>
             <span style="padding-inline: 0.5rem;"> | </span>
-            <a
+            <Link
               href={privacyPolicyHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >Privacy Policy</a>
+              newTab
+            >
+              Privacy Policy
+            </Link>
           </p>
         </li>
       </ul>
@@ -75,8 +85,24 @@ const privacyPolicyHref = '/companthrofrac/privacy';
   <footer class="footer">
     <section class="band-inner">
       <nav class="footer-menu">
-        <a href={githubUrl} target="_blank" rel="noopener noreferrer">github</a>
-        <a href={emailHref} target="_blank" rel="noopener noreferrer">email</a>
+        <Link
+          href={githubUrl}
+          icon={false}
+        >
+          github
+        </Link>
+        <Link
+          href={emailHref}
+          icon={false}
+        >
+          email
+        </Link>
+        <Link
+          href={rssHref}
+          title={rssHref ? undefined : 'coming soon'}
+        >
+          rss
+        </Link>
       </nav>
     </section>
   </footer>

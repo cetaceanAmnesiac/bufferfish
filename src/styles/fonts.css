@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Lines&display=swap');
+
+/*
+ * self-hosted families use a "Web" suffix to never match a local font
+ */
+
+@font-face {
+  font-family: 'Fira Code Web';
+  src: url('../assets/fonts/FiraCode-VF.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Onesize Web';
+  src: url('../assets/fonts/ONESIZE_.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Onesize Reverse Web';
+  src: url('../assets/fonts/ONESR___.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Papernotes Sketch';
+  src: url('/fonts/papernotes-sketch.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ff-mono-fallback: 'Courier New', Courier, monospace;
+
+  --ff-fira-code: 'Fira Code Web', var(--ff-mono-fallback);
+
+  --ff-onesize: 'Onesize Web', var(--ff-fira-code);
+  --ls-onesize: 0.02em;
+  --ff-onesize-reverse: 'Onesize Reverse Web', var(--ff-fira-code);
+  --ls-onesize-reverse: 0.1em;
+}
+
+.font-fira-code {
+  font-family: var(--ff-fira-code);
+}
+
+.font-onesize {
+  font-family: var(--ff-onesize);
+  letter-spacing: var(--ls-onesize);
+}
+
+.font-onesize-reverse {
+  font-family: var(--ff-onesize-reverse);
+  letter-spacing: var(--ls-onesize-reverse);
+}
